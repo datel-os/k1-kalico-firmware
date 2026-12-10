@@ -25,6 +25,11 @@ DECL_CONSTANT_STR("build_machine_uid", BUILD_MACHINE_UID);
 _Static_assert(sizeof(FIRMWARE_VERSION) == 13,
                "the firmware version must be 12 characters, like mcu0_022_000");
 static const char software_version[32] __attribute__ ((section("SV_SECTION"))) __attribute__((used)) = FIRMWARE_VERSION;
+// The same version in the data dictionary: the host's updater reads it from
+// the running application and starts the bootloader (by "reset") only when
+// the image it ships differs. Creality's bootloader listens by itself only
+// for about 15 s after power-on, which a slow boot of the host misses.
+DECL_CONSTANT_STR("BOARD_FW_VERSION", FIRMWARE_VERSION);
 #endif
 
 
